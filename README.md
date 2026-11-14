@@ -4,6 +4,8 @@
 cask that installs the official release from eddocu.com; it contains no Eddocu source code.
 
 ```sh
+brew tap yeargun/tap
+brew trust yeargun/tap    # Homebrew asks this once for any tap outside its own
 brew install --cask yeargun/tap/eddocu
 ```
 
