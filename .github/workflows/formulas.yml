@@ -1,0 +1,21 @@
+name: formulas
+on:
+  push:
+    paths: ["Formula/**", ".github/workflows/formulas.yml"]
+  pull_request:
+    paths: ["Formula/**", ".github/workflows/formulas.yml"]
+  workflow_dispatch:
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+        formula: [pdf-redact-check, pdf-font-audit, office-metadata-scrub]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@main
+      - run: brew audit --strict --new --online yeargun/tap/${{ matrix.formula }}
+      - run: brew install --build-from-source yeargun/tap/${{ matrix.formula }}
+      - run: brew test yeargun/tap/${{ matrix.formula }}
+      - run: brew uninstall ${{ matrix.formula }}
