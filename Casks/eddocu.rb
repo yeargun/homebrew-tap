@@ -1,7 +1,7 @@
 cask "eddocu" do
   on_macos do
-    version "1.3.20"
-    sha256 "577442f068e62518b3b1e180ce07e2c4ee1752559c2c5ad90e27c40d7848e65c"
+    version "1.3.32"
+    sha256 "a867237116627987d61c53ffcd510dd4e7e09c59264e899f72d9eed6d85c7d13"
 
     url "https://eddocu.com/download/files/Eddocu-#{version}-mac-universal.dmg"
 
@@ -27,8 +27,8 @@ cask "eddocu" do
     ]
   end
   on_linux do
-    version "1.3.20"
-    sha256 "027e7c01f828a6a69e3f31acf4988401411c0ecce524ab1edf7096b79ad4e752"
+    version "1.3.32"
+    sha256 "cf3ccd7b4c6097904ab3a7a606850cc411d4273605f89e98db4ee5239dd77fce"
 
     url "https://eddocu.com/download/files/Eddocu-#{version}-x86_64.AppImage"
 
