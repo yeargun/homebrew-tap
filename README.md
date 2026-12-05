@@ -4,7 +4,8 @@
 [![Latest release](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Feddocu.com%2Fdownload%2Fmac%2Fupdates.json&query=%24.releases%5B0%5D.version&label=release)](https://eddocu.com/download)
 
 [Eddocu](https://eddocu.com) edits PDF, Word (DOCX) and PowerPoint (PPTX) documents, and works offline. This tap
-holds only the cask that installs the official release from eddocu.com; it contains no Eddocu source code.
+holds the cask that installs the official release from eddocu.com (it contains no Eddocu app source code) and
+formulas for our open-source command-line tools.
 
 ```sh
 brew install --cask yeargun/tap/eddocu
@@ -17,6 +18,21 @@ tap outside its own.)
   It updates itself, so `brew upgrade` leaves it alone; `brew upgrade --greedy` reinstalls the newest.
 - **Linux** (x86_64): the AppImage, into `~/Applications`, with a menu entry for PDF, Word and PowerPoint files.
   `brew upgrade` brings new releases.
+
+## Command-line tools
+
+Eddocu's open-source (MIT) document CLIs, built from their tagged GitHub releases; each needs Node, which Homebrew
+installs with it:
+
+```sh
+brew install yeargun/tap/pdf-redact-check       # text still extractable under black boxes in PDFs
+brew install yeargun/tap/pdf-font-audit         # fonts, colour, page sizes and PDF/A claims before you submit
+brew install yeargun/tap/office-metadata-scrub  # hidden metadata in Word, PowerPoint, Excel and PDF files
+```
+
+Sources: [pdf-redact-check](https://github.com/eddocu/pdf-redact-check),
+[pdf-font-audit](https://github.com/eddocu/pdf-font-audit),
+[office-metadata-scrub](https://github.com/eddocu/office-metadata-scrub).
 
 ## Works offline
 
@@ -33,7 +49,7 @@ brew uninstall --cask --zap eddocu    # the app and its settings and caches (you
 
 ## License
 
-Eddocu is proprietary software, free for personal use: <https://eddocu.com/terms>. The cask in this repository
-(and nothing else) is available under the MIT license; see [LICENSE](LICENSE).
+Eddocu is proprietary software, free for personal use: <https://eddocu.com/terms>. The cask and formulas in this
+repository are available under the MIT license; see [LICENSE](LICENSE).
 
-Problems with the cask: open an issue here. Problems with the app: support@eddocu.com.
+Problems with the cask or a formula: open an issue here. Problems with the app: support@eddocu.com.
